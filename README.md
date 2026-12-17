@@ -10,7 +10,7 @@ Host **tidak ikut bermain**: hanya menonton dan mengatur permainan.
 3. **Authentication → Sign In / Providers** → aktifkan **Allow anonymous sign-ins** (pemain tanpa akun).
 4. **Project Settings → API** → salin *Project URL* dan kunci **anon public**.
 5. Salin `.env.example` menjadi `.env.local`, isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
-   Jangan pernah memakai kunci `service_role` di aplikasi ini.
+   Jangan pernah memakai kunci `service_role`/Secret di aplikasi ini. Nama alternatif untuk kunci: `VITE_SUPABASE_PUBLISHABLE` (berguna bila Vercel memperingatkan nama berisi "KEY").
 
 ## 2. Jalankan lokal
 ```bash

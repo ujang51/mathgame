@@ -27,7 +27,7 @@ export function JoinForm({ initialCode = '', note, onJoined, onBack }: {
       rememberRoom(code.trim().toUpperCase());
       onJoined(code.trim().toUpperCase());
     } catch (x) {
-      setErr(friendly(x instanceof GameError ? x.code : 'NETWORK'));
+      setErr(friendly(x instanceof GameError ? x.code : 'NETWORK', x instanceof Error ? x.message : undefined));
       setBusy(false);
     }
   };

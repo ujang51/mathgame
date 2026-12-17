@@ -30,6 +30,8 @@ const MESSAGES: Record<string, string> = {
   NETWORK: 'Koneksi bermasalah. Mencoba lagi…',
 };
 
-export function friendly(code: string | undefined): string {
-  return (code && MESSAGES[code]) || 'Terjadi kesalahan. Coba lagi.';
+export function friendly(code: string | undefined, raw?: string): string {
+  const base = (code && MESSAGES[code]) || 'Terjadi kesalahan. Coba lagi.';
+  // Untuk masalah konfigurasi, sertakan alasan asli dari Supabase agar mudah didiagnosis.
+  return code === 'AUTH_FAILED' && raw ? `${base} (Detail: ${raw})` : base;
 }

@@ -25,7 +25,7 @@ export function Home({ go }: { go: (to: string) => void }) {
       rememberRoom(r.code);
       go('/room/' + r.code);
     } catch (e) {
-      setErr(friendly(e instanceof GameError ? e.code : 'NETWORK'));
+      setErr(friendly(e instanceof GameError ? e.code : 'NETWORK', e instanceof Error ? e.message : undefined));
       setBusy(false);
     }
   };
