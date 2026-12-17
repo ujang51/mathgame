@@ -6,7 +6,7 @@ Host **tidak ikut bermain**: hanya menonton dan mengatur permainan.
 
 ## 1. Konfigurasi Supabase (±10 menit)
 1. Buat project di https://supabase.com.
-2. **SQL Editor** → jalankan berurutan: `supabase/migrations/001_schema.sql`, `002_functions.sql`, `003_seed_questions.sql`.
+2. **SQL Editor** → tempel seluruh isi `supabase/setup_all.sql` lalu **Run** (sama dengan menjalankan 001, 002, 003 berurutan; aman dijalankan ulang).
 3. **Authentication → Sign In / Providers** → aktifkan **Allow anonymous sign-ins** (pemain tanpa akun).
 4. **Project Settings → API** → salin *Project URL* dan kunci **anon public**.
 5. Salin `.env.example` menjadi `.env.local`, isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
